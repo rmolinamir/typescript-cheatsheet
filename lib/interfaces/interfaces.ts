@@ -5,7 +5,7 @@ interface SimplePerson {
 
 const simplePerson: SimplePerson = { firstName: 'Robert' };
 
-const simpleGreet = (simplePerson: SimplePerson) => console.log(`Hello ${simplePerson}!`);
+const simpleGreet = (simplePerson: SimplePerson) => console.log(`Hello ${simplePerson.firstName}!`);
 
 simpleGreet(simplePerson); // Prints: Hello Robert!
 

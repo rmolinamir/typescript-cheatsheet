@@ -1,4 +1,4 @@
-// Simple Generic
+// Using any (not a generic function)
 function echo(data: any) {
   return data;
 }
@@ -17,7 +17,7 @@ console.log(betterEcho<number>(24).toExponential(2));
 console.log(betterEcho({ name: 'Robert', age: 24 }).age);
 
 // Built-in Generics
-const testResults: Array<number> = [1.94, 2,33];
+const testResults: Array<number> = [1.94, 2.33];
 testResults.push(-2.99);
 // testResults.push('string'); // Not possible.
 
@@ -79,23 +79,20 @@ console.log(multipleTypesMath.calculate());
 // clear() // should remove all key-value pairs
 // printMap() // should output key-value pairs
 type Value = string | number; // Defining value type
-interface MyMapObject { // Defining interface for the object
-  [key: string]: Value;
+interface MyMapObject<T> { // Defining interface for the object
+  [key: string]: T | undefined;
 }
 class MyMap<T extends Value> {
-  private map: MyMapObject = {}; // Init map object
+  private map: MyMapObject<T> = Object.create(null); // Init map object
   setItem = (key: string, value: T) => {
-    this.map = {
-      ...this.map,
-      [key]: value
-    }
+    this.map[key] = value;
   };
-  getItem = (key: string): Value => this.map[key];
+  getItem = (key: string): T | undefined => this.map[key];
   printMap = (): void => {
     console.log(this.map);
   };
   clear = () => {
-    this.map = {};
+    this.map = Object.create(null);
   }
 }
 
@@ -111,6 +108,6 @@ const stringMap = new MyMap<string>();
 stringMap.setItem('name', 'Robert');
 stringMap.setItem('age', '24');
 stringMap.printMap(); // Prints: {name: "Robert", age: "24"}
-console.log(stringMap.getItem('age')); // Prints: 24
-numberMap.clear();
-numberMap.printMap(); // Prints: {}
+console.log(stringMap.getItem('age')); // Prints: 24 (a string)
+stringMap.clear();
+stringMap.printMap(); // Prints: {}

@@ -19,6 +19,7 @@ hobbies = [100];
 
 // tuples
 let address: [string, number] = ["Superstreet", 99];
+const coordinates: [number, number, number] = [10, 20, 30];
 
 // enums
 enum Color {
@@ -36,7 +37,7 @@ console.log(myColor); // Prints: 100
 let myCar: any = 'BMW';
 console.log(myCar); // Prints: BMW
 myCar = { brand: 'BMW', series: 3 };
-console.log(myCar) // Prints: [Object object]
+console.log(myCar) // Prints: the car object
 
 // functions
 function returnMyName(): string {
@@ -100,7 +101,7 @@ let complex2: Complex  = {
   }
 };
 
-// interceptor types
+// intersection types
 interface Loggable {
   log(name: string, age: number): void
 }
@@ -126,10 +127,7 @@ const jonSnow: LoggablePerson = {
 console.log('jonSnow.name ->', jonSnow.name); // Prints: "Jon Snow"
 console.log('jonSnow.age ->', jonSnow.age); // Prints: 23
 console.log('jonSnow.isStark ->', jonSnow.isStark); // Prints: undefined
-console.log(
-  'jonSnow.log(jonSnow.name, jonSnow.age) ->',
-  jonSnow.log(jonSnow.name, jonSnow.age)
-); // Prints: I am Jon Snow, and I am 23 years old.
+jonSnow.log(jonSnow.name, jonSnow.age); // Prints: I am Jon Snow, and I am 23 years old.
 
 // union types
 let myRealRealAge: number | string = 24;
@@ -150,10 +148,10 @@ function neverReturns(): never {
 // nullable types
 let canBeNull: null | number = 12;
 canBeNull = null;
-let canAlsoBeNull;
-canAlsoBeNull = null;
-let canThisBeAny = null;
-canThisBeAny = 12;
+let canAlsoBeNull: string | null = null;
+canAlsoBeNull = "Robert";
+let canBeUndefined: number | undefined;
+canBeUndefined = 12;
 
 // Exercise
 type BankAccount = { money: number, deposit: (value: number) => void }

@@ -50,17 +50,12 @@ function editable(value: boolean) {
 }
 
 // Property
-function overwritable(value: boolean): any {
-  return function(target: any, propName: string): any {
-    const newDescriptor: PropertyDescriptor = {
-      writable: value
-    };
-    return newDescriptor;
-  }
+function loggedProperty(target: object, propName: string | symbol): void {
+  console.log(propName);
 }
 
 class Project {
-  @overwritable(true)
+  @loggedProperty
   private projectName: string;
 
   constructor(name: string) {
@@ -78,10 +73,10 @@ project.calcBudget(); // Prints: 1000
 // project.calcBudget = () => { // Throws error in console IF editable is false, cannot assign new property to this.
 //   console.log(2000);
 // };
-// project.calcBudget(); // Prints: 2000 // No longer possible with editable(true).
-console.log(project) // IF overwritable is false, then it equal to undefined.
+// Assigning a new method throws in strict mode when editable(false) is used.
+console.log(project); // The project name was initialized normally.
 // Parameter Decorator
-function printInfo(target: any, methodName: string, paramIndex: number) {
+function printInfo(target: any, methodName: string | symbol | undefined, paramIndex: number) {
   console.log('Target: ', target);
   console.log('Method name: ', methodName);
   console.log('Param index: ', paramIndex);

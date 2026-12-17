@@ -8,7 +8,7 @@ import logo from './logo.svg';
  * MORE INFO AT REACT TYPESCRIPT.
  */
 
-interface IAppProps {[propName]: any}
+interface IAppProps {[propName: string]: any}
 interface IAppState {
   counterValue: number;
 }
@@ -23,11 +23,11 @@ class App extends React.Component<IAppProps, IAppState> {
           <img src={logo} className="App-logo" alt="logo" />
           <h1 className="App-title">React.js TSX</h1>
         </header>
-        <p className="App-intro">
+        <div className="App-intro">
           <CounterOutput 
             counter={this.state.counterValue}
             onClick={this.counterHandler} />
-        </p>
+        </div>
       </div>
     );
   }
@@ -39,6 +39,8 @@ class App extends React.Component<IAppProps, IAppState> {
           return { counterValue: prevState.counterValue - 1 }
         case ECounterHandlers.Inc:
           return { counterValue: prevState.counterValue + 1 }
+        default:
+          return null;
       }
     });
   }

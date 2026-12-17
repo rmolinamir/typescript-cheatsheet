@@ -42,7 +42,7 @@ console.log(person); // Prints:
 */
 
 person.printAge();
-// person.setType('Cool guy'); // Not possible
+// person.type = 'Cool guy'; // Not possible, type is private.
 
 console.log(person);
 
@@ -83,16 +83,16 @@ console.log(plant.species); // Prints Default
 plant.species = 'Green Plant';
 console.log(plant.species); // Prints Green Plant
 
-// Static Propertiers & Methods
+// Static Properties & Methods
 class Helpers {
   static PI: number = 3.14;
-  static calcCircunferance(diameter: number): number {
+  static calcCircumference(diameter: number): number {
     return this.PI * diameter;
   }
 }
 console.log(Helpers.PI);
 console.log(2 * Helpers.PI);
-console.log(Helpers.calcCircunferance(10));
+console.log(Helpers.calcCircumference(10));
 
 // Abstract Classes
 abstract class Project {
@@ -176,7 +176,7 @@ const right = OnlyOne.getInstance();
 class Car {
   constructor(public name: string, public acceleration: number = 0) {}
   public honk = () => console.log('Toooooooooooooot!');
-  public accelerate = (speed: number) => this.acceleration + speed;
+  public accelerate = (speed: number) => this.acceleration += speed;
 }
 const car = new Car("BMW");
 car.honk();

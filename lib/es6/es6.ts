@@ -1,4 +1,4 @@
-// Template liberals
+// Template literals
 const userName = 'Robert';
 const greeting = `Hello I'm ${userName}`;
 console.log(greeting)
