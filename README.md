@@ -6,7 +6,7 @@
 
 A set of TypeScript-related notes used for quick reference. The cheatsheet contains references to types, classes, decorators, and many other TypeScript-related subjects.
 
-**NOTE:** This cheatsheet was originally written for TypeScript 3.x, React 16.8, and Webpack 4. Most of the TypeScript concepts still apply, but the tooling, some React type definitions, and the decorator API are specific to that time. The examples below preserve that context; they are not recommendations for setting up a new project.
+**NOTE:** This is an old project, and this repository is archived and no longer actively maintained. I originally wrote this cheatsheet for TypeScript 3.x, React 16.8, and Webpack 4. Most of the TypeScript concepts still apply, but some of the examples and tooling are specific to that time. I've kept them for reference. For new projects, I recommend consulting the [official TypeScript documentation](https://www.typescriptlang.org/docs/) and [React documentation](https://react.dev/).
 
 # Table of contents
 
@@ -3633,7 +3633,7 @@ Here's how we can pass CSS classes and style properties down to our component:
 
   <Button
       className={classes.Button}
-      style={{ backgroundColor: 'gold', color: '#FFF' }}
+      style={ { backgroundColor: 'gold', color: '#FFF' } }
       reference={props.reference}>
     {props.children}
   </Button>
@@ -3697,7 +3697,7 @@ Let's now call our button component inside an **App.js** file then pass some pro
   /// ...
 
   <Button reference={myButton}
-    data={{
+    data={ {
       type: 'submit',
       className: classes.Button,
       style: { backgroundColor: 'gold', color: '#FFF' },
@@ -3706,7 +3706,7 @@ Let's now call our button component inside an **App.js** file then pass some pro
       formEncType: 'multipart/form-data',
       onClick: onSubmitHandler
       // ...
-    }}>
+    } }>
     {props.children}
   </Button>
 ```
@@ -5007,7 +5007,7 @@ Here's the example hosted in CodeSandbox of the hooks shown above, with a few mo
 
 ## Feedback
 
-This repository. Submit a PR with any change or addition you'd like to see!
+This repository is archived, so it is no longer accepting PRs.
 
 And thank you very much for taking the time to do so 💖
 
@@ -5040,7 +5040,7 @@ Make sure to buy them a beer if you ever meet one of them 😊
 
 ## Contribute
 
-Contributions are always welcome! Just like before, all you would have to do is submit a PR and I will be reviewing it shortly. If you have any doubts you can let me know at:
+Thank you to everyone who contributed to this project over the years! The repository is archived, but you're more than welcome to fork it. You can also find me at:
 
 - [u/rmolinamir](https://www.reddit.com/user/rmolinamir)
 - [rmolinamir@gmail.com](mailto:rmolinamir@gmail.com)
